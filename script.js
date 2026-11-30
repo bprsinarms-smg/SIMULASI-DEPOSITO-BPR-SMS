@@ -25,10 +25,33 @@ function calculate() {
   const grossInterest = principal * (rate / 100) / 365 * days;
   const tax = grossInterest * 0.20;
   const netInterest = grossInterest - tax;
-  // Cashback 1% hanya berlaku untuk penempatan minimal Rp100.000.000.
-  const cashback = principal >= 100000000 ? principal * 0.01 : 0;
-  const total = principal + netInterest + cashback;
-  latestCalculation = { principal, rate, tenor, days, grossInterest, tax, netInterest, cashback, total };
+ // Cashback hanya untuk deposito minimal Rp100 juta
+const cashbackGross = principal >= 100000000
+  ? principal * 0.01
+  : 0;
+
+// Pajak cashback 20%
+const cashbackTax = cashbackGross * 0.20;
+
+// Cashback bersih setelah pajak
+const cashback = cashbackGross - cashbackTax;
+
+// Total estimasi diterima
+const total = principal + netInterest + cashback;
+
+latestCalculation = {
+  principal,
+  rate,
+  tenor,
+  days,
+  grossInterest,
+  tax,
+  netInterest,
+  cashbackGross,
+  cashbackTax,
+  cashback,
+  total
+};
   $("cashbackPreview").textContent = rupiah(cashback);
   $("interestPreview").textContent = rupiah(netInterest);
   $("totalPreview").textContent = rupiah(total);
