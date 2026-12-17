@@ -27,7 +27,7 @@ function calculate() {
   const netInterest = grossInterest - tax;
  // Cashback hanya untuk deposito minimal Rp100 juta
 const cashbackGross = principal >= 100000000
-  ? principal * 0.01
+  ? principal * 0.016
   : 0;
 
 // Pajak cashback 20%
