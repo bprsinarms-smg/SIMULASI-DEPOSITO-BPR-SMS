@@ -1,6 +1,6 @@
 {
-  "name": "Deposito BPR SMS",
-  "short_name": "Deposito SMS",
+  "name": "Simulasi Deposito BPR SMS",
+  "short_name": "SIMULASI DEPOSITO SMS",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#102b4e",
